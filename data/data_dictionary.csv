@@ -1,0 +1,25 @@
+berkas,kolom,satuan,arti,status
+sumur_sintetis.csv,well_id,-,Kode sumur W01–W40,sintetis
+sumur_sintetis.csv,well_order,-,Urutan pengeboran (1–40),sintetis
+sumur_sintetis.csv,x_m,m,Koordinat timur,sintetis
+sumur_sintetis.csv,y_m,m,Koordinat utara,sintetis
+sumur_sintetis.csv,depth_m,m,Kedalaman vertikal (100–2500 m; langkah 25 m),sintetis
+sumur_sintetis.csv,time_day,hari,Waktu pengeboran sumur sejak acuan,sintetis
+sumur_sintetis.csv,is_sand,0/1,1 bila titik berada di lapisan pasir,sintetis
+sumur_sintetis.csv,reservoir_id,-,0 = serpih; 1–4 = pasir dari atas ke bawah,sintetis
+sumur_sintetis.csv,sonic_pred_us_ft,us/ft,Log sonik pra-bor (proksi; mengandung galat),fitur prediktor
+sumur_sintetis.csv,gamma_pred_api,API,Log gamma pra-bor,fitur prediktor
+sumur_sintetis.csv,eaton_sg,SG,Tekanan pori Eaton dari sonik (eksponen 3),fitur prediktor
+sumur_sintetis.csv,frac_static_sg,SG,Fracture gradient statis dari Eaton,fitur prediktor
+sumur_sintetis.csv,delta_prod_prior_sg,SG,Perubahan tekanan akibat produksi menurut prior fisika,fitur prediktor
+sumur_sintetis.csv,delta_inj_prior_sg,SG,Perubahan tekanan akibat injeksi menurut prior fisika,fitur prediktor
+sumur_sintetis.csv,pp_initial_true_sg,SG,Tekanan pori awal acuan (tidak diketahui prediktor),acuan
+sumur_sintetis.csv,pp_true_sg,SG,Tekanan pori acuan saat sumur dibor (target sumur lama; evaluasi sumur uji),acuan
+sumur_sintetis.csv,frac_true_sg,SG,Fracture gradient acuan,acuan
+sumur_sintetis.csv,delta_prod_true_sg,SG,Perubahan tekanan acuan akibat produksi,acuan
+sumur_sintetis.csv,delta_inj_true_sg,SG,Perubahan tekanan acuan akibat injeksi,acuan
+sumur_sintetis.csv,stress_path_true,-,Koefisien stress path acuan,acuan
+sumur_sintetis.csv,pp_true_mpa,MPa,Tekanan pori acuan dalam MPa,acuan
+sumur_sintetis.csv,section,-,Nomor seksi casing (1–4),sintetis
+rencana_pilot.csv,*,bulan,Rencana pilot usulan beserta kriteria keberhasilan,asumsi
+matriks_risiko.csv,*,skala 1–5,Kemungkinan dan dampak risiko HSSE sebelum dan sesudah mitigasi,asumsi

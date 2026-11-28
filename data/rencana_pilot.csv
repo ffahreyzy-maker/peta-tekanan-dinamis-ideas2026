@@ -1,0 +1,7 @@
+tahap,mulai_bulan,selesai_bulan,kegiatan,kriteria_keberhasilan
+Integrasi data,0,6,"Kurasi log, riwayat produksi dan injeksi, serta data sumur tetangga satu klaster","Basis data terpadu untuk minimal 90% sumur klaster"
+Kalibrasi model,3,6,"Kalibrasi prior fisika dan uji retrospektif pada sumur yang sudah dibor","MAE pasir retrospektif kurang dari 0,02 SG"
+Pilot mode penasihat,6,12,"Rekomendasi mud weight dan titik casing untuk sekitar 50 sumur infill","Nol kick tak terantisipasi; MAE pasir terhadap RFT/MDT kurang dari 0,02 SG"
+Evaluasi pilot,10,12,"Pengukuran durasi NPT geologi dan perbandingan dengan sumur tetangga","Penurunan NPT geologi terukur terhadap rerata sumur tetangga"
+Perluasan wilayah kerja,12,24,"Penerapan ke satu wilayah kerja dengan pembaruan per sumur","NPV positif dengan data biaya aktual"
+Replikasi antarregional,24,36,"Replikasi melalui federated learning","Kinerja setara model lokal tanpa memindahkan data mentah"

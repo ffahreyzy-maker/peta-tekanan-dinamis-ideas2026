@@ -1,0 +1,90 @@
+# =============================================================================
+# PARAMETER YANG BOLEH DIUBAH
+# =============================================================================
+# Semua nilai di bawah adalah nilai yang dipakai di paper (SINTETIS / ASUMSI).
+#
+# - Mengubah nilai di sini aman untuk eksperimen. Hasil akan ditulis ke
+#   results/eksperimen/ dan diberi label "bukan angka paper".
+# - Untuk mereproduksi angka paper persis, kembalikan file ini ke nilai awal
+#   (git checkout config/parameter.toml) lalu jalankan: python run_all.py --paper
+# - Protokol evaluasi, konstanta fisika, dan definisi fitur TIDAK ada di sini.
+#   Lihat src/ptd/konstanta_tetap.py (bertanda JANGAN DIUBAH).
+#
+# Satuan ditulis di setiap baris. SG = specific gravity (densitas ekuivalen).
+# =============================================================================
+
+[difusi]
+# Sifat reservoir untuk superposisi sumber garis (persamaan 2 paper).
+permeabilitas_mD = 20.0            # rentang wajar 1–500
+viskositas_Pa_s = 0.0012           # 0,0003–0,01
+porositas = 0.24                   # 0,05–0,35
+kompresibilitas_total_per_Pa = 2.0e-9
+ketebalan_m = 25.0
+# Bobot laju per lapisan pasir 1–4. Konvensi sintetis: laju lapisan ke-j = w_j × q,
+# sehingga total laju per sumur = (jumlah bobot) × q. Ini konvensi, bukan pembagian laju.
+bobot_lapisan = [0.42, 0.72, 1.00, 1.08]
+
+[prior]
+# Ketidaksempurnaan pengetahuan prediktor terhadap acuan sintetis.
+faktor_difusivitas = 1.15          # prior memakai difusivitas acuan × faktor ini
+faktor_amplitudo = 0.92            # prior memakai amplitudo × faktor ini
+koefisien_stress_path = 0.55       # A pada persamaan 3 (acuan sintetis 0,61–0,75)
+
+[keputusan]
+# Aturan pemilihan berat lumpur (satu berat per seksi casing).
+kedalaman_casing_m = [825, 1425, 1950, 2500]
+setengah_lebar_pita_SG = 0.025     # pita ketidakpastian di sekitar prediksi
+margin_keselamatan_SG = 0.025
+tambahan_ECD_SG = 0.035
+batas_overbalance_SG = 0.20        # batas indikator differential sticking
+posisi_lumpur_dalam_jendela = 0.20 # 0 = batas bawah, 1 = batas atas
+
+[durasi_npt_hari]
+# Asumsi durasi waktu nonproduktif per jenis kejadian (hari).
+loss = 1.0
+kick = 1.5
+sticking = 2.0
+
+[random_forest]
+n_estimators = 96
+min_samples_leaf = 6
+max_features = 0.85
+max_depth = 18
+
+[xgboost]
+n_estimators = 300
+max_depth = 4
+learning_rate = 0.04
+min_child_weight = 6
+subsample = 0.85
+colsample_bytree = 0.85
+reg_lambda = 5.0
+
+[ekonomi]
+# Seluruh angka biaya adalah ASUMSI.
+investasi_awal_USD = 250000.0
+biaya_operasi_USD_per_tahun = 100000.0
+tarif_rig_USD_per_hari = 30000.0
+diskonto = 0.10
+# Jumlah sumur penerima manfaat per tahun (tahun 1–5).
+# Dasar: pengembangan 6 bulan, tahun 1 diprorata setara 25 sumur.
+adopsi_dasar = [25, 250, 500, 500, 500]
+adopsi_pembanding = [50, 250, 500, 500, 500]
+faktor_emisi_t_CO2_per_m3_solar = 2.7   # asumsi, ganti dengan faktor resmi bila ada
+
+[monte_carlo]
+iterasi = 10000
+# Rentang distribusi seragam [min, maks] (ASUMSI).
+pengali_difusivitas = [0.8, 1.2]
+pengali_laju_produksi = [0.9, 1.1]
+pengali_laju_injeksi = [0.9, 1.1]
+koefisien_stress_path = [0.45, 0.75]
+durasi_loss_hari = [0.5, 2.0]
+durasi_kick_hari = [1.0, 3.0]
+durasi_sticking_hari = [1.0, 4.0]
+investasi_awal_USD = [250000.0, 1000000.0]
+tarif_rig_USD_per_hari = [25000.0, 42000.0]
+
+[patahan]
+# Patahan penyekat vertikal sejajar sumbu utara–selatan pada x tertentu.
+posisi_x_m = 2500.0

@@ -1,0 +1,8 @@
+﻿__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ipynb_checkpoints/
+run_log.txt
+# Seluruh hasil dibangkitkan ulang oleh run_all.py, tidak disimpan di repositori.
+results/

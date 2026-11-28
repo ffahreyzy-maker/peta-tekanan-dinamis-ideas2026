@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Jika memakai kode atau data ini, mohon sitasi sebagai berikut."
+title: "Peta Tekanan Dinamis Berbasis Fisika Reservoir dan Machine Learning untuk Pengeboran Infill: kode dan data sintetis"
+version: 1.0.0
+date-released: 2026-11-30
+license: MIT
+authors:
+  - family-names: Ahmad
+    given-names: Nurafiq
+  - family-names: Fahreyzy
+    given-names: Faizal
+  - family-names: Yulistiono
+    given-names: Laksamana Putra
+keywords:
+  - pore pressure
+  - infill drilling
+  - machine learning
+  - non-productive time
+repository-code: "https://github.com/ffahreyzy-maker/peta-tekanan-dinamis-ideas2026"

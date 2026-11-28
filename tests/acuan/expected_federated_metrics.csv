@@ -1,0 +1,16 @@
+region,model,mae_sg,train_wells,test_wells,local_intercept_sg
+R1,Lokal,0.0125469537,12,6,0
+R1,Terpusat,0.0278084249,12,6,0
+R1,FedAvg,0.0274886762,12,6,0
+R1,Personalized_FedAvg,0.0206277824,12,6,-0.0235274879
+R1,Terpusat_personalized,0.0208638697,12,6,-0.027149867
+R2,Lokal,0.0165408041,12,6,0
+R2,Terpusat,0.0165118563,12,6,0
+R2,FedAvg,0.0161419033,12,6,0
+R2,Personalized_FedAvg,0.0161247611,12,6,-0.00272811704
+R2,Terpusat_personalized,0.0161322742,12,6,-0.00268332778
+R3,Lokal,0.0143058544,12,6,0
+R3,Terpusat,0.0283893865,12,6,0
+R3,FedAvg,0.0280016793,12,6,0
+R3,Personalized_FedAvg,0.0231263954,12,6,0.0141053205
+R3,Terpusat_personalized,0.0231485794,12,6,0.0179050772
